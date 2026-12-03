@@ -14,7 +14,7 @@ const questions = [
   { q: 'Hasil dari 12 × 12 adalah ... ?', choices: ['124', '144', '132', '122'], correct: 1 },
 ]
 
-export default function LatihanKuis() {
+export default function LatihanKuis({ onHome }) {
   const [index, setIndex] = useState(0)
   const [score, setScore] = useState(200)
   const [selected, setSelected] = useState(null)
@@ -43,8 +43,8 @@ export default function LatihanKuis() {
     if (index > 0) {
       setIndex((value) => value - 1)
       setSelected(null)
-    } else if (window.history.length > 1) {
-      window.history.back()
+    } else {
+      onHome?.()
     }
   }
 
@@ -52,6 +52,7 @@ export default function LatihanKuis() {
     setIndex(0)
     setScore(200)
     setSelected(null)
+    onHome?.()
   }
 
   return (
