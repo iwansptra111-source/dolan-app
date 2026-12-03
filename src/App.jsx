@@ -1,121 +1,68 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
 
+const questions = [
+  { subject: 'Matematika', icon: '▦', prompt: 'Jika 2x + 3 = 11, maka nilai x adalah ... ?', options: ['2', '4', '5', '6'], answer: '4' },
+  { subject: 'Logika', icon: '✦', prompt: 'Angka berikutnya dari 2, 4, 6, 8, ... adalah?', options: ['9', '10', '12', '14'], answer: '10' },
+  { subject: 'Pengetahuan Umum', icon: '◉', prompt: 'Apa nama planet tempat kita tinggal?', options: ['Mars', 'Venus', 'Bumi', 'Jupiter'], answer: 'Bumi' },
+  { subject: 'Matematika', icon: '▦', prompt: 'Hasil dari 8 × 7 adalah ...', options: ['54', '56', '58', '64'], answer: '56' },
+  { subject: 'Bahasa Indonesia', icon: '✎', prompt: 'Lawan kata dari “tinggi” adalah ...', options: ['Besar', 'Panjang', 'Rendah', 'Jauh'], answer: 'Rendah' },
+  { subject: 'Pengetahuan Umum', icon: '◉', prompt: 'Bendera Indonesia memiliki warna ...', options: ['Merah putih', 'Biru putih', 'Merah biru', 'Kuning hijau'], answer: 'Merah putih' },
+  { subject: 'Matematika', icon: '▦', prompt: 'Setengah dari 50 adalah ...', options: ['20', '25', '30', '35'], answer: '25' },
+  { subject: 'Logika', icon: '✦', prompt: 'Manakah yang berbeda: apel, jeruk, wortel, mangga?', options: ['Apel', 'Jeruk', 'Wortel', 'Mangga'], answer: 'Wortel' },
+  { subject: 'Bahasa Indonesia', icon: '✎', prompt: 'Kata “berlari” menunjukkan ...', options: ['Tempat', 'Kegiatan', 'Benda', 'Warna'], answer: 'Kegiatan' },
+  { subject: 'Matematika', icon: '▦', prompt: 'Hasil dari 15 − 6 adalah ...', options: ['7', '8', '9', '10'], answer: '9' },
+]
+
 function App() {
-  const [count, setCount] = useState(0)
+  const [screen, setScreen] = useState('home')
+  const [questionIndex, setQuestionIndex] = useState(0)
+  const [selected, setSelected] = useState(null)
+  const [score, setScore] = useState(0)
+  const question = questions[questionIndex]
 
+  function startQuiz() {
+    setQuestionIndex(0)
+    setSelected(null)
+    setScore(0)
+    setScreen('quiz')
+  }
+
+  function nextQuestion() {
+    if (selected === question.answer) setScore((points) => points + 200)
+    if (questionIndex === questions.length - 1) {
+      setScreen('done')
+      return
+    }
+    setQuestionIndex((index) => index + 1)
+    setSelected(null)
+  }
+
+  const home = screen === 'home'
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    <main className={`game-shell ${home ? 'home-screen' : 'quiz-screen'}`}>
+      {home ? (
+        <section className="art-screen home-content" aria-label="Beranda Dolan PTI">
+          <img className="screen-art" src="/beranda-reference.jpeg" alt="Beranda Dolan PTI" />
+          <button className="hotspot start-hit" aria-label="Mulai latihan" onClick={startQuiz} />
+          <nav className="home-nav" aria-label="Navigasi latihan">
+            <button className="hotspot nav-hit" aria-label="Latihan" onClick={startQuiz} />
+          </nav>
+        </section>
+      ) : screen === 'done' ? (
+        <section className="art-screen done-content"><img className="screen-art" src="/latihan-reference.jpeg" alt="Latar latihan Dolan PTI" /><header className="quiz-header"><button className="round-button" onClick={() => setScreen('home')} aria-label="Kembali">‹</button><div className="game-title">📖 Dolan PTI</div><button className="round-button" onClick={() => setScreen('home')} aria-label="Beranda">⌂</button></header><div className="done-card"><div>🏆</div><h1>Hebat, kamu berhasil!</h1><p>Kamu menyelesaikan 10 soal dan mendapat {score} poin.</p><button className="continue-button" onClick={() => setScreen('home')}>Kembali ke Beranda</button></div></section>
+      ) : (
+        <section className="art-screen quiz-content" aria-label="Latihan Dolan PTI">
+          <img className="screen-art" src="/latihan-reference.jpeg" alt="" />
+          <header className="quiz-header"><button className="round-button" onClick={() => setScreen('home')} aria-label="Kembali ke beranda">‹</button><div className="game-title">📖 Dolan PTI</div><button className="round-button" onClick={() => setScreen('home')} aria-label="Beranda">⌂</button></header>
+          <div className="progress-panel"><div className="progress-label"><strong>Soal {questionIndex + 1} / {questions.length}</strong><strong>⭐ Poin {score} poin</strong></div><div className="progress-track"><span style={{ width: `${((questionIndex + 1) / questions.length) * 100}%` }} /></div></div>
+          <article className="question-card"><div className="subject-pill"><span>{question.icon}</span>{question.subject}</div><h1>{question.prompt}</h1></article>
+          <div className="answer-grid">{question.options.map((option, index) => { const letter = String.fromCharCode(65 + index); const state = selected === option ? (option === question.answer ? 'correct' : 'incorrect') : ''; return <button key={option} className={`answer-button ${state}`} onClick={() => setSelected(option)} aria-pressed={selected === option}><span>{letter}.</span> {option}</button> })}</div>
+          {selected && <p className={`answer-feedback ${selected === question.answer ? 'is-correct' : 'is-incorrect'}`}>{selected === question.answer ? '✨ Jawaban benar! Hebat!' : '💡 Belum tepat, coba pilih jawaban lain.'}</p>}
+          <button className="continue-button" onClick={nextQuestion} disabled={!selected}>{questionIndex === questions.length - 1 ? 'Selesai' : 'Lanjut'} <span>»</span></button>
+        </section>
+      )}
+    </main>
   )
 }
 

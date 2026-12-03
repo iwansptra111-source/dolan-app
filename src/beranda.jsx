@@ -1,6 +1,3 @@
-
-import React from 'react'
-
 function Beranda() {
   return (
     <div className="beranda">
