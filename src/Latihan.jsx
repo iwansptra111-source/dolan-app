@@ -14,7 +14,7 @@ const questions = [
   { q: 'Hasil dari 12 × 12 adalah ... ?', choices: ['124', '144', '132', '122'], correct: 1 },
 ]
 
-export default function LatihanKuis({ onHome }) {
+export default function LatihanKuis({ onHome, soundEnabled = true }) {
   const [index, setIndex] = useState(0)
   const [score, setScore] = useState(200)
   const [selected, setSelected] = useState(null)
@@ -26,6 +26,23 @@ export default function LatihanKuis({ onHome }) {
     if (answered) return
     setSelected(choiceIndex)
     setScore((points) => Math.max(0, points + (choiceIndex === item.correct ? 100 : -25)))
+    if (soundEnabled) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext
+      if (AudioContextClass) {
+        const context = new AudioContextClass()
+        const oscillator = context.createOscillator()
+        const gain = context.createGain()
+        oscillator.type = 'sine'
+        oscillator.frequency.value = choiceIndex === item.correct ? 740 : 220
+        gain.gain.setValueAtTime(0.08, context.currentTime)
+        gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.18)
+        oscillator.connect(gain)
+        gain.connect(context.destination)
+        oscillator.start()
+        oscillator.stop(context.currentTime + 0.2)
+        oscillator.onended = () => context.close()
+      }
+    }
   }
 
   function retry() {
