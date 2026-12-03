@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-import { useEffect, useState } from 'react'
-=======
 import { useState } from 'react'
->>>>>>> emi
 import './App.css'
 
 const questions = [
@@ -19,20 +15,11 @@ const questions = [
 ]
 
 function App() {
-<<<<<<< HEAD
-  const [showHome, setShowHome] = useState(false)
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setShowHome(true), 5000)
-    return () => window.clearTimeout(timer)
-  }, [])
-=======
   const [screen, setScreen] = useState('home')
   const [questionIndex, setQuestionIndex] = useState(0)
   const [selected, setSelected] = useState(null)
   const [score, setScore] = useState(0)
   const question = questions[questionIndex]
->>>>>>> emi
 
   function startQuiz() {
     setQuestionIndex(0)
@@ -53,21 +40,6 @@ function App() {
 
   const home = screen === 'home'
   return (
-<<<<<<< HEAD
-    <main className="game-screen">
-      <div className="screen-frame">
-        <img
-          className="screen-image"
-          src={showHome ? '/home.jpeg' : '/splash.jpeg'}
-          alt={showHome ? 'Beranda Dolan PTI' : 'Loading Dolan PTI'}
-        />
-        {!showHome && (
-          <div className="loading-track" aria-label="Memuat aplikasi">
-            <div className="loading-fill" />
-          </div>
-        )}
-      </div>
-=======
     <main className={`game-shell ${home ? 'home-screen' : 'quiz-screen'}`}>
       {home ? (
         <section className="art-screen home-content" aria-label="Beranda Dolan PTI">
@@ -90,7 +62,6 @@ function App() {
           <button className="continue-button" onClick={nextQuestion} disabled={!selected}>{questionIndex === questions.length - 1 ? 'Selesai' : 'Lanjut'} <span>»</span></button>
         </section>
       )}
->>>>>>> emi
     </main>
   )
 }

@@ -1,12 +1,6 @@
-<<<<<<< HEAD
-vika
-<<<<<
-emi
-=======
-suci
->>>>>>> suci
-=======
-=======
-emi
->>>>>>> emi
->>>>>>> vika
+Dolan PTI
+
+Kontributor:
+- Vika
+- Emi
+- Suci

@@ -1,53 +1,3 @@
-<<<<<<< HEAD
-.game-screen {
-  width: 100%;
-  height: 100svh;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  background: #075de0;
-}
-
-.screen-frame {
-  position: relative;
-  width: min(100vw, 56.25svh);
-  height: min(100svh, 177.7778vw);
-  aspect-ratio: 9 / 16;
-  flex: none;
-}
-
-.screen-image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.loading-track {
-  position: absolute;
-  left: 16.4%;
-  top: 75.85%;
-  width: 67%;
-  height: 3.15%;
-  overflow: hidden;
-  border-radius: 999px;
-  background: #07358d;
-}
-
-.loading-fill {
-  width: 0;
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(180deg, #ffed20 0%, #ffc400 48%, #ff9e00 100%);
-  animation: loading-progress 5s linear forwards;
-}
-
-@keyframes loading-progress {
-  to {
-    width: 100%;
-  }
-}
-=======
 #root { width: 100%; min-height: 100svh; display: grid; place-items: center; }
 .game-shell { --blue:#0877f5; --deep-blue:#073db2; --navy:#0b287f; position:relative; width:min(100vw,56.25svh,520px); aspect-ratio:9/16; overflow:hidden; color:#fff; background:#138cf5; box-shadow:0 0 55px #00378344; isolation:isolate; }
 .art-screen { position:absolute; inset:0; width:100%; height:100%; }
@@ -82,4 +32,3 @@
 .done-content { display:flex; flex-direction:column; padding:2.1% 3.8% 2%; }.done-content .quiz-header { flex:0 0 7%; }
 .done-card { display:flex; flex:1; flex-direction:column; align-items:center; justify-content:center; padding:20px; color:#12327d; text-align:center; text-shadow:0 1px white; }.done-card > div { font-size:75px; }.done-card h1 { font-size:30px; }.done-card .continue-button { margin-top:0; }
 @media (max-width:380px) { .game-shell { width:100vw; }.question-card { padding:2% 1.5%; }.question-card h1 { font-size:clamp(21px,6vw,29px); }.answer-button { border-radius:23px; } }
->>>>>>> emi
