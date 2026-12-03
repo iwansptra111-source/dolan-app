@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 * {
   box-sizing: border-box;
 }
@@ -15,3 +16,21 @@ body {
   overflow: hidden;
   font-family: Arial, sans-serif;
 }
+=======
+:root {
+  font-family: Inter, ui-rounded, "Segoe UI", system-ui, sans-serif;
+  color: #fff;
+  background: #075acb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+}
+
+* { box-sizing: border-box; }
+html, body { min-width: 320px; min-height: 100%; margin: 0; }
+body { min-height: 100svh; }
+button { font: inherit; }
+button:focus-visible { outline: 3px solid #ffed55; outline-offset: 3px; }
+>>>>>>> emi
