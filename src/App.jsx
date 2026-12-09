@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import LatihanKuis from './Latihan.jsx'
+import Leaderboard from './Leaderboard.jsx'
 import MenuLatihan from './MenuLatihan.jsx'
 import './App.css'
 
@@ -22,13 +23,7 @@ function App() {
   }
 
   if (screen === 'quiz') {
-    return (
-      <LatihanKuis
-        practiceId={practiceId}
-        startAt={quizStartIndex}
-        onHome={() => setScreen(quizReturnTo)}
-      />
-    )
+    return <LatihanKuis practiceId={practiceId} startAt={quizStartIndex} onHome={() => setScreen(quizReturnTo)} />
   }
 
   if (screen === 'training') {
@@ -41,20 +36,21 @@ function App() {
     )
   }
 
+  if (screen === 'leaderboard') return <Leaderboard onBack={() => setScreen('home')} />
+
   return (
     <main className="game-shell" aria-label="Dolan PTI">
       {screen === 'loading' ? (
         <section className="art-screen" aria-label="Memuat Dolan PTI">
           <img className="screen-art" src="/splash.jpeg" alt="Memuat Dolan PTI" />
-          <div className="loading-track" role="progressbar" aria-label="Memuat aplikasi">
-            <div className="loading-fill" />
-          </div>
+          <div className="loading-track" role="progressbar" aria-label="Memuat aplikasi"><div className="loading-fill" /></div>
         </section>
       ) : (
         <section className="art-screen" aria-label="Beranda Dolan PTI">
           <img className="screen-art" src="/home.jpeg" alt="Beranda Dolan PTI" />
           <button className="hotspot start-hit" aria-label="Mulai latihan" onClick={() => openPractice('general', 0, 'home')} />
           <button className="hotspot home-quiz-hit" aria-label="Buka menu latihan" onClick={() => setScreen('training')} />
+          <button className="hotspot home-ranking-hit" aria-label="Buka peringkat" onClick={() => setScreen('leaderboard')} />
         </section>
       )}
     </main>
