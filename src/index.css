@@ -1,17 +1,16 @@
-* {
-  box-sizing: border-box;
+:root {
+  font-family: Inter, ui-rounded, "Segoe UI", system-ui, sans-serif;
+  color: #fff;
+  background: #075acb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
 }
 
-html,
-body,
-#root {
-  width: 100%;
-  min-width: 320px;
-  height: 100%;
-  margin: 0;
-}
-
-body {
-  overflow: hidden;
-  font-family: Arial, sans-serif;
-}
+* { box-sizing: border-box; }
+html, body { min-width: 320px; min-height: 100%; margin: 0; }
+body { min-height: 100svh; }
+button { font: inherit; }
+button:focus-visible { outline: 3px solid #ffed55; outline-offset: 3px; }
