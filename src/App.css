@@ -49,7 +49,7 @@
 .home-start img { display:block; width:100%; height:100%; object-fit:contain; transition:transform .16s ease,filter .16s ease; }
 .home-start:hover img { transform:scale(1.035); filter:brightness(1.06); }
 .home-start:active img { transform:scale(.97); }
-.home-quiz-hit { z-index:2; left:25%; bottom:1%; width:50%; height:11%; border-radius:25px; }
+.home-quiz-hit { z-index:2; left:25%; bottom:1%; width:25%; height:11%; border-radius:25px; }
 .settings-hit { z-index:4; top:1.5%; right:1.5%; width:18%; height:11%; border-radius:50%; }
 .settings-backdrop { position:absolute; z-index:5; inset:0; display:grid; place-items:center; padding:6%; background:#042a70a8; backdrop-filter:blur(5px); }
 .settings-panel { position:relative; width:100%; padding:8% 7% 7%; border:3px solid #a5edff; border-radius:30px; background:linear-gradient(155deg,#fff 0%,#e7f8ff 55%,#c9eaff); box-shadow:0 10px 0 #063b9d,0 18px 35px #001d5c77,inset 0 2px 7px white; color:#123278; }

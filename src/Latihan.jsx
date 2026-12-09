@@ -1,22 +1,12 @@
 import { useState } from 'react'
+import { practiceSets } from './practice-questions.js'
 import '../latihan-kuis.css'
 
-const questions = [
-  { q: 'Jika 2x + 3 = 11, maka nilai x adalah ... ?', choices: ['2', '4', '5', '6'], correct: 1 },
-  { q: 'Hasil dari 7 × 8 adalah ... ?', choices: ['54', '56', '64', '48'], correct: 1 },
-  { q: 'Nilai dari 36 ÷ 6 adalah ... ?', choices: ['5', '6', '7', '8'], correct: 1 },
-  { q: 'Berapakah hasil 15 + 27?', choices: ['32', '40', '42', '45'], correct: 2 },
-  { q: 'Keliling persegi dengan sisi 5 cm adalah ... ?', choices: ['10 cm', '20 cm', '25 cm', '15 cm'], correct: 1 },
-  { q: 'Hasil dari 9² adalah ... ?', choices: ['18', '72', '81', '99'], correct: 2 },
-  { q: 'Pecahan yang senilai dengan 1/2 adalah ... ?', choices: ['2/3', '3/6', '4/6', '2/5'], correct: 1 },
-  { q: 'Berapakah hasil 100 − 38?', choices: ['62', '68', '72', '58'], correct: 0 },
-  { q: 'Sebuah segitiga memiliki ... sisi.', choices: ['2', '3', '4', '5'], correct: 1 },
-  { q: 'Hasil dari 12 × 12 adalah ... ?', choices: ['124', '144', '132', '122'], correct: 1 },
-]
-
-export default function LatihanKuis({ onHome, soundEnabled = true }) {
-  const [index, setIndex] = useState(0)
-  const [score, setScore] = useState(200)
+export default function LatihanKuis({ onHome, soundEnabled = true, practiceId = 'general', startAt = 0 }) {
+  const practice = practiceSets[practiceId] ?? practiceSets.general
+  const questions = practice.questions
+  const [index, setIndex] = useState(Math.min(startAt, questions.length - 1))
+  const [score, setScore] = useState(startAt > 0 ? 940 : 200)
   const [selected, setSelected] = useState(null)
   const item = questions[index]
   const answered = selected !== null
@@ -92,7 +82,8 @@ export default function LatihanKuis({ onHome, soundEnabled = true }) {
         </section>
 
         <section className="quiz-question">
-          <div className="quiz-subject"><span aria-hidden="true">▦</span> Matematika</div>
+          <div className="quiz-subject"><span aria-hidden="true">▦</span> {practice.subject}</div>
+          <div className="quiz-topic-name">{practice.title}</div>
           <p>{item.q}</p>
           <img className="quiz-mascot" src="/pti-mascot.png" alt="Maskot pelajar Dolan PTI" />
         </section>
