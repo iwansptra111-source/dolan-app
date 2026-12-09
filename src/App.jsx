@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './App.css'
+import Leaderboard from './Leaderboard.jsx'
 
 const questions = [
   { subject: 'Matematika', icon: '▦', prompt: 'Jika 2x + 3 = 11, maka nilai x adalah ... ?', options: ['2', '4', '5', '6'], answer: '4' },
@@ -15,7 +16,7 @@ const questions = [
 ]
 
 function App() {
-  const [screen, setScreen] = useState('home')
+  const [screen, setScreen] = useState('leaderboard')
   const [questionIndex, setQuestionIndex] = useState(0)
   const [selected, setSelected] = useState(null)
   const [score, setScore] = useState(0)
@@ -40,13 +41,14 @@ function App() {
 
   const home = screen === 'home'
   return (
-    <main className={`game-shell ${home ? 'home-screen' : 'quiz-screen'}`}>
+    screen === 'leaderboard' ? <Leaderboard onBack={() => setScreen('home')} earnedPoints={score} /> : <main className={`game-shell ${home ? 'home-screen' : 'quiz-screen'}`}>
       {home ? (
         <section className="art-screen home-content" aria-label="Beranda Dolan PTI">
           <img className="screen-art" src="/beranda-reference.jpeg" alt="Beranda Dolan PTI" />
           <button className="hotspot start-hit" aria-label="Mulai latihan" onClick={startQuiz} />
           <nav className="home-nav" aria-label="Navigasi latihan">
             <button className="hotspot nav-hit" aria-label="Latihan" onClick={startQuiz} />
+            <button className="hotspot ranking-hit" aria-label="Peringkat" onClick={() => setScreen('leaderboard')} />
           </nav>
         </section>
       ) : screen === 'done' ? (
