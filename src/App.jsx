@@ -1,36 +1,41 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import HasilLatihan from './HasilLatihan.jsx'
 import LatihanKuis from './Latihan.jsx'
+import Peringkat from './Peringkat.jsx'
 import './App.css'
 
 function App() {
-  const [screen, setScreen] = useState('loading')
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setScreen('home'), 3000)
-    return () => window.clearTimeout(timer)
-  }, [])
+  const [screen, setScreen] = useState('result')
 
   if (screen === 'quiz') {
-    return <LatihanKuis onHome={() => setScreen('home')} />
+    return <LatihanKuis onHome={() => setScreen('result')} />
+  }
+
+  if (screen === 'ranking') {
+    return <Peringkat onBack={() => setScreen('result')} />
+  }
+
+  if (screen === 'review') {
+    return (
+      <main className="ranking-screen">
+        <section className="ranking-card" aria-labelledby="review-title">
+          <button className="ranking-back" aria-label="Kembali ke hasil latihan" onClick={() => setScreen('result')}>←</button>
+          <div className="ranking-icon" aria-hidden="true">📖</div>
+          <h1 id="review-title">Pembahasan</h1>
+          <p className="ranking-caption">Pembahasan latihan akan ditampilkan setelah detail soal tersedia.</p>
+          <button className="ranking-home" onClick={() => setScreen('result')}>Kembali ke Hasil</button>
+        </section>
+      </main>
+    )
   }
 
   return (
-    <main className="game-shell" aria-label="Dolan PTI">
-      {screen === 'loading' ? (
-        <section className="art-screen" aria-label="Memuat Dolan PTI">
-          <img className="screen-art" src="/splash.jpeg" alt="Memuat Dolan PTI" />
-          <div className="loading-track" role="progressbar" aria-label="Memuat aplikasi">
-            <div className="loading-fill" />
-          </div>
-        </section>
-      ) : (
-        <section className="art-screen" aria-label="Beranda Dolan PTI">
-          <img className="screen-art" src="/home.jpeg" alt="Beranda Dolan PTI" />
-          <button className="hotspot start-hit" aria-label="Mulai latihan" onClick={() => setScreen('quiz')} />
-          <button className="hotspot home-quiz-hit" aria-label="Buka latihan" onClick={() => setScreen('quiz')} />
-        </section>
-      )}
-    </main>
+    <HasilLatihan
+      onBack={() => setScreen('quiz')}
+      onRetry={() => setScreen('quiz')}
+      onRanking={() => setScreen('ranking')}
+      onReview={() => setScreen('review')}
+    />
   )
 }
 
